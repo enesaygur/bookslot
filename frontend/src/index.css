@@ -1,0 +1,60 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/instrument-sans";
+
+@theme {
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
+
+  --color-ink: #111b3b;
+  --color-paper: #f5f6fa;
+  --color-surface: #ffffff;
+  --color-line: #dfe3ee;
+  --color-muted: #5b6685;
+
+  --color-cobalt: #2d46d6;
+  --color-cobalt-soft: #e3e8fd;
+  --color-saffron: #f5b82e;
+  --color-saffron-soft: #fdf0cc;
+  --color-mint: #1db88e;
+  --color-mint-soft: #d9f5ec;
+  --color-mint-deep: #0b7d5d;
+  --color-rose: #e0476b;
+  --color-rose-soft: #fbdde5;
+
+  --radius-control: 0.625rem;
+  --radius-sheet: 1.25rem;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cobalt);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
