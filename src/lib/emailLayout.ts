@@ -12,7 +12,7 @@ export function emailLayout({
   button,
 }: LayoutOptions): string {
   const buttonHtml = button
-    ? `<p><a href="${button.url}" style="display:inline-block;padding:12px 20px;background:#0f766e;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:600">${escapeHtml(button.label)}</a></p>
+    ? `<p><a href="${button.url}" style="display:inline-block;padding:12px 20px;background:#2d46d6;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:600">${escapeHtml(button.label)}</a></p>
 <p style="color:#6b7280;font-size:13px">Düğme çalışmazsa bu adresi tarayıcına yapıştır:<br>${button.url}</p>`
     : "";
 
