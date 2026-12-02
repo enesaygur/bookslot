@@ -1,0 +1,31 @@
+import axios from "axios";
+
+const messages: Record<string, string> = {
+  EMAIL_TAKEN: "Bu e-posta adresi zaten kayıtlı.",
+  INVALID_CREDENTIALS: "E-posta veya şifre hatalı.",
+  EMAIL_NOT_VERIFIED: "Giriş için önce e-postanı doğrulaman gerekiyor.",
+  INVALID_TOKEN: "Bu bağlantı geçersiz ya da süresi dolmuş.",
+  VALIDATION_ERROR: "Girdiğin bilgileri kontrol et.",
+  RATE_LIMITED: "Çok fazla deneme yaptın. Biraz bekleyip tekrar dene.",
+};
+
+export type ParsedError = { message: string; code: string | null };
+
+export function parseApiError(error: unknown): ParsedError {
+  if (axios.isAxiosError(error)) {
+    if (!error.response) {
+      return {
+        message: "Sunucuya ulaşılamadı. Bağlantını kontrol et.",
+        code: null,
+      };
+    }
+
+    const code: string | null = error.response.data?.error?.code ?? null;
+    return {
+      message: (code && messages[code]) || "Bir şeyler ters gitti.",
+      code,
+    };
+  }
+
+  return { message: "Bir şeyler ters gitti.", code: null };
+}

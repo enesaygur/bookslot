@@ -12,12 +12,26 @@ import cookieParser from "cookie-parser";
 import { env } from "./config/env";
 import { globalLimiter } from "./middleware/rateLimit";
 import { pingRedis } from "./lib/redis";
+import cors from "cors";
 
 const app = express();
 
 if (env.NODE_ENV === "production") {
   app.set("trust proxy", 1);
 }
+
+const allowedOrigins = [
+  env.FRONTEND_URL,
+  ...(env.CORS_ORIGIN?.split(",").map((origin) => origin.trim()) ?? []),
+];
+app.use(
+  cors({
+    origin: allowedOrigins,
+    credentials: true,
+    allowedHeaders: ["Content-Type", "Authorization", "X-Manage-Token"],
+  }),
+);
+
 app.use(globalLimiter);
 
 app.use(express.json());
