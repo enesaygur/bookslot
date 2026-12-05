@@ -10,7 +10,12 @@ export type TimelineItem = {
   status: AppointmentStatus;
 };
 
-type Props = { startHour: number; endHour: number; items: TimelineItem[] };
+type Props = {
+  startHour: number;
+  endHour: number;
+  items: TimelineItem[];
+  onSelect?: (id: string) => void;
+};
 
 const PX_PER_MINUTE = 1.4;
 
@@ -25,8 +30,11 @@ const blockStyles: Record<AppointmentStatus, string> = {
   CANCELLED: "border-line bg-paper text-muted",
 };
 
-export function Timeline({ startHour, endHour, items }: Props) {
-  const hours = Array.from({ length: endHour - startHour + 1 }, (_, i) => startHour + i);
+export function Timeline({ startHour, endHour, items, onSelect }: Props) {
+  const hours = Array.from(
+    { length: endHour - startHour + 1 },
+    (_, i) => startHour + i,
+  );
   const y = (minutes: number) => (minutes - startHour * 60) * PX_PER_MINUTE;
   const height = y(endHour * 60);
 
@@ -60,32 +68,45 @@ export function Timeline({ startHour, endHour, items }: Props) {
           const cancelled = item.status === "CANCELLED";
 
           return (
-            <div
+            <button
               key={item.id}
+              type="button"
+              onClick={() => onSelect?.(item.id)}
               className={cn(
-                "absolute inset-x-2 overflow-hidden rounded-control border-l-4 px-3",
+                "absolute inset-x-2 overflow-hidden rounded-control border-l-4 px-3 text-left",
                 duration < 45 ? "flex items-center" : "py-2",
                 blockStyles[item.status],
               )}
-              style={{ top: y(start) + 1, height: duration * PX_PER_MINUTE - 2 }}
+              style={{
+                top: y(start) + 1,
+                height: duration * PX_PER_MINUTE - 2,
+              }}
             >
-              <p className={cn("truncate text-sm font-medium", cancelled && "line-through")}>
+              <span
+                className={cn(
+                  "truncate text-sm font-medium",
+                  cancelled && "line-through",
+                )}
+              >
                 {item.title}
                 {duration < 45 && (
-                  <span className="font-normal text-muted"> · {item.subtitle}</span>
+                  <span className="font-normal text-muted">
+                    {" "}
+                    · {item.subtitle}
+                  </span>
                 )}
-              </p>
+              </span>
               {duration >= 45 && (
-                <p className="truncate text-xs tabular-nums text-muted">
+                <span className="truncate text-xs tabular-nums text-muted">
                   {item.start}–{item.end} · {item.subtitle}
-                </p>
+                </span>
               )}
               {duration >= 60 && (
-                <div className="mt-1.5">
+                <span className="mt-1.5 block">
                   <StatusBadge status={item.status} />
-                </div>
+                </span>
               )}
-            </div>
+            </button>
           );
         })}
       </div>

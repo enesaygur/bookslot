@@ -5,7 +5,8 @@ import VerifyEmail from "./pages/VerifyEmail";
 import Login from "./pages/Login";
 import { GuestOnly, RequireAuth } from "./components/RouteGuards";
 import Register from "./pages/Register";
-import Home from "./pages/Home";
+import PanelHome from "./pages/panel/PanelHome";
+import { PanelLayout } from "./components/PanelLayout";
 
 export default function App() {
   return (
@@ -21,7 +22,9 @@ export default function App() {
           </Route>
 
           <Route element={<RequireAuth />}>
-            <Route path="/app" element={<Home />} />
+            <Route element={<PanelLayout />}>
+              <Route path="/app" element={<PanelHome />} />
+            </Route>
           </Route>
           <Route path="*" element={<Navigate to="/app" replace />} />
         </Routes>

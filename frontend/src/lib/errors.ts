@@ -7,6 +7,7 @@ const messages: Record<string, string> = {
   INVALID_TOKEN: "Bu bağlantı geçersiz ya da süresi dolmuş.",
   VALIDATION_ERROR: "Girdiğin bilgileri kontrol et.",
   RATE_LIMITED: "Çok fazla deneme yaptın. Biraz bekleyip tekrar dene.",
+  SLUG_TAKEN: "Bu adres kullanımda, başka bir tane dene.",
 };
 
 export type ParsedError = { message: string; code: string | null };

@@ -133,7 +133,7 @@ export async function bookAppointment(
     });
 
     const { payment, ...appointment } = created;
-    
+
     if (!needsPayment) {
       await notifyBooked(appointment.id, manageToken);
     }
@@ -279,5 +279,6 @@ export async function findAppointments(
     memberName: member.user.name,
     localDate: toLocalDate(rest.startsAt, timeZone),
     localStart: formatLocalTime(rest.startsAt, timeZone),
+    localEnd: formatLocalTime(rest.endsAt, timeZone),
   }));
 }

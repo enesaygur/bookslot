@@ -791,3 +791,39 @@ Content-Type: application/json
 {
   "token": "4c5691e0d7fa4fd69abb24eb46a577ec80ae051ae84eaed861508ff0dfab7e4b"
 }
+
+### Ali - Çalışma saatlerini kaydet
+# @name saveWorkingHours
+PUT http://localhost:3000/businesses/{{myBusinesses.response.body.$.businesses[0].id}}/members/{{aliMembers.response.body.$.members[0].id}}/working-hours
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.accessToken}}
+
+{
+  "hours": [
+    { "dayOfWeek": 1, "start": "09:00", "end": "18:00" },
+    { "dayOfWeek": 2, "start": "09:00", "end": "18:00" },
+    { "dayOfWeek": 3, "start": "09:00", "end": "18:00" },
+    { "dayOfWeek": 4, "start": "09:00", "end": "18:00" },
+    { "dayOfWeek": 5, "start": "09:00", "end": "18:00" },
+    { "dayOfWeek": 6, "start": "09:00", "end": "13:00" }
+  ]
+}
+
+### 7 Aralık müsait saatler
+# @name availabilityNext
+GET http://localhost:3000/businesses/{{myBusinesses.response.body.$.businesses[0].id}}/availability?date=2026-12-07&serviceId={{serviceForSlots.response.body.$.service.id}}&memberId={{aliMembers.response.body.$.members[0].id}}
+Authorization: Bearer {{login.response.body.accessToken}}
+
+### Randevu oluştur
+# @name bookingNext
+POST http://localhost:3000/businesses/{{myBusinesses.response.body.$.businesses[0].id}}/appointments
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.accessToken}}
+
+{
+  "memberId": "{{aliMembers.response.body.$.members[0].id}}",
+  "serviceId": "{{serviceForSlots.response.body.$.service.id}}",
+  "startsAt": "{{availabilityNext.response.body.$.slots[0].start}}",
+  "customerName": "Test Musteri",
+  "customerEmail": "test@example.com"
+}

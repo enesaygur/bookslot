@@ -12,13 +12,16 @@ import {
   setAccessToken,
   setAuthLostHandler,
 } from "../lib/api";
+import { useQueryClient } from "@tanstack/react-query";
 
 export function AuthProvider({ children }: { children: ReactNode }) {
+  const queryClient = useQueryClient();
   const [user, setUser] = useState<User | null>(null);
   const [status, setStatus] = useState<AuthStatus>("loading");
 
   useEffect(() => {
     setAuthLostHandler(() => {
+      queryClient.clear();
       setUser(null);
       setStatus("anonymous");
     });
@@ -33,7 +36,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setAccessToken(null);
         setStatus("anonymous");
       });
-  }, []);
+  }, [queryClient]);
 
   const login = useCallback(async (email: string, password: string) => {
     const res = await api.post<{ accessToken: string; user: User }>(
@@ -53,10 +56,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       await api.post("/auth/logout");
     } finally {
       setAccessToken(null);
+      queryClient.clear();
       setUser(null);
       setStatus("anonymous");
     }
-  }, []);
+  }, [queryClient]);
 
   const value = useMemo(
     () => ({ user, status, login, logout }),
