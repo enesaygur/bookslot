@@ -39,3 +39,13 @@ export type Appointment = {
   localStart: string;
   localEnd: string;
 };
+
+export type Service = {
+  id: string;
+  name: string;
+  description: string | null;
+  durationMinutes: number;
+  priceCents: number;
+  depositCents: number;
+  isActive: Boolean;
+};

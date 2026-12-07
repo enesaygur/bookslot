@@ -8,6 +8,7 @@ const messages: Record<string, string> = {
   VALIDATION_ERROR: "Girdiğin bilgileri kontrol et.",
   RATE_LIMITED: "Çok fazla deneme yaptın. Biraz bekleyip tekrar dene.",
   SLUG_TAKEN: "Bu adres kullanımda, başka bir tane dene.",
+  INVALID_DEPOSIT: "Depozito fiyatı aşamaz.",
 };
 
 export type ParsedError = { message: string; code: string | null };

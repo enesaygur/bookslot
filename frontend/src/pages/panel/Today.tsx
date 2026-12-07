@@ -4,7 +4,6 @@ import {
   useDayAppointments,
   useMembers,
 } from "../../api/queries";
-import type { Business } from "../../api/types";
 import { useAuth } from "../../auth/useAuth";
 import { addDays, dayLabel, todayIn } from "../../lib/date";
 import { Timeline, type TimelineItem } from "../../components/ui/Timeline";
@@ -12,6 +11,7 @@ import { Button } from "../../components/ui/Button";
 import { cn } from "../../lib/cn";
 import { EmptyState, ErrorState, Skeleton } from "../../components/ui/States";
 import { AppointmentSheet } from "./AppointmentSheet";
+import { useBusiness } from "./useBusiness";
 
 const HOUR_FLOOR = 8;
 const HOUR_CEIL = 20;
@@ -21,7 +21,8 @@ const toMinutes = (time: string) => {
   return hours * 60 + minutes;
 };
 
-export default function Today({ business }: { business: Business }) {
+export default function Today() {
+  const business = useBusiness();
   const { user } = useAuth();
   const detail = useBusinessDetail(business.id);
   const members = useMembers(business.id);

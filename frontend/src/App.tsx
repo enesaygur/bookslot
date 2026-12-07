@@ -5,8 +5,10 @@ import VerifyEmail from "./pages/VerifyEmail";
 import Login from "./pages/Login";
 import { GuestOnly, RequireAuth } from "./components/RouteGuards";
 import Register from "./pages/Register";
-import PanelHome from "./pages/panel/PanelHome";
 import { PanelLayout } from "./components/PanelLayout";
+import BusinessGate from "./pages/panel/BusinessGate";
+import Today from "./pages/panel/Today";
+import Services from "./pages/panel/Services";
 
 export default function App() {
   return (
@@ -23,7 +25,10 @@ export default function App() {
 
           <Route element={<RequireAuth />}>
             <Route element={<PanelLayout />}>
-              <Route path="/app" element={<PanelHome />} />
+              <Route element={<BusinessGate />}>
+                <Route path="/app" element={<Today />} />
+                <Route path="/app/services" element={<Services />} />
+              </Route>
             </Route>
           </Route>
           <Route path="*" element={<Navigate to="/app" replace />} />

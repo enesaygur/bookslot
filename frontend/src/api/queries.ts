@@ -1,6 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "../lib/api";
-import type { Appointment, Business, BusinessDetail, Member } from "./types";
+import type {
+  Appointment,
+  Business,
+  BusinessDetail,
+  Member,
+  Service,
+} from "./types";
 
 export function useBusinesses() {
   return useQuery({
@@ -70,6 +76,68 @@ export function useCancelAppointment(bussinessId: string) {
     onSuccess: () =>
       queryClient.invalidateQueries({
         queryKey: ["appointments", bussinessId],
+      }),
+  });
+}
+
+export type ServiceInput = {
+  name: string;
+  description?: string;
+  durationMinutes: number;
+  priceCents: number;
+  depositCents: number;
+};
+
+export function useServices(businessId: string) {
+  return useQuery({
+    queryKey: ["services", businessId],
+    queryFn: async () =>
+      (
+        await api.get<{ services: Service[] }>(
+          `/businesses/${businessId}/services`,
+        )
+      ).data.services,
+  });
+}
+
+export function useCreateService(businessId: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (data: ServiceInput) =>
+      api.post(`/businesses/${businessId}/services`, data),
+    onSuccess: () =>
+      queryClient.invalidateQueries({
+        queryKey: ["services", businessId],
+      }),
+  });
+}
+
+export function useUpdateService(businessId: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({
+      id,
+      data,
+    }: {
+      id: string;
+      data: Partial<ServiceInput> & { isActive?: boolean };
+    }) => api.patch(`/businesses/${businessId}/services/${id}`, data),
+    onSuccess: () =>
+      queryClient.invalidateQueries({ queryKey: ["services", businessId] }),
+  });
+}
+
+export function useArchiveService(businessId: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (id: string) =>
+      api.delete(`/businesses/${businessId}/services/${id}`),
+    onSuccess: () =>
+      queryClient.invalidateQueries({
+        queryKey: ["services", businessId],
       }),
   });
 }

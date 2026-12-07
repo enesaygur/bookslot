@@ -1,10 +1,12 @@
+import { Outlet } from "react-router-dom";
 import { useBusinesses } from "../../api/queries";
 import { ErrorState, Skeleton } from "../../components/ui/States";
 import Onboarding from "./Onboarding";
-import Today from "./Today";
+import { PanelNav } from "./PanelNav";
 
-export default function PanelHome() {
+export default function BusinessGate() {
   const businesses = useBusinesses();
+
   if (businesses.isPending) {
     return (
       <div className="mx-auto max-w-3xl space-y-3 px-5 py-10">
@@ -24,5 +26,12 @@ export default function PanelHome() {
 
   if (businesses.data.length === 0) return <Onboarding />;
 
-  return <Today business={businesses.data[0]} />;
+  return (
+    <>
+      <PanelNav />
+      <div className="pb-24 sm:pb-10">
+        <Outlet context={businesses.data[0]} />
+      </div>
+    </>
+  );
 }
