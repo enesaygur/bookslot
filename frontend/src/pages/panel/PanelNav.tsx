@@ -4,6 +4,7 @@ import { cn } from "../../lib/cn";
 const items = [
   { to: "/app", label: "Bugün", end: true },
   { to: "/app/services", label: "Hizmetler", end: false },
+  { to: "/app/schedule", label: "Saatler", end: false },
 ];
 
 export function PanelNav() {

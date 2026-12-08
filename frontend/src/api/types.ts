@@ -49,3 +49,24 @@ export type Service = {
   depositCents: number;
   isActive: Boolean;
 };
+
+export type WorkingHour = {
+  dayOfWeek: number;
+  start: string;
+  end: string;
+};
+
+export type TimeOff = {
+  id: string;
+  startDate: string;
+  endDate: string;
+  reason: string | null;
+};
+
+export type TimeOffConflict = {
+  id: string;
+  startsAt: string;
+  endsAt: string;
+  customerName: string;
+  customerEmail: string;
+};

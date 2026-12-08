@@ -6,6 +6,9 @@ import type {
   BusinessDetail,
   Member,
   Service,
+  TimeOff,
+  TimeOffConflict,
+  WorkingHour,
 } from "./types";
 
 export function useBusinesses() {
@@ -138,6 +141,83 @@ export function useArchiveService(businessId: string) {
     onSuccess: () =>
       queryClient.invalidateQueries({
         queryKey: ["services", businessId],
+      }),
+  });
+}
+
+export function useWorkingHours(businessId: string, memberId: string) {
+  return useQuery({
+    queryKey: ["working-hours", businessId, memberId],
+    queryFn: async () =>
+      (
+        await api.get<{ hours: WorkingHour[] }>(
+          `/businesses/${businessId}/members/${memberId}/working-hours`,
+        )
+      ).data.hours,
+  });
+}
+
+export function useSaveWorkingHours(businessId: string, memberId: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (hours: WorkingHour[]) =>
+      api.put(`/businesses/${businessId}/members/${memberId}/working-hours`, {
+        hours,
+      }),
+    onSuccess: () =>
+      queryClient.invalidateQueries({
+        queryKey: ["working-hours", businessId, memberId],
+      }),
+  });
+}
+
+export function useTimeOff(businessId: string, memberId: string) {
+  return useQuery({
+    queryKey: ["time-off", businessId, memberId],
+    queryFn: async () =>
+      (
+        await api.get<{ timeOff: TimeOff[] }>(
+          `/businesses/${businessId}/members/${memberId}/time-off`,
+        )
+      ).data.timeOff,
+  });
+}
+
+export function useAddTimeOff(businessId: string, memberId: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (input: {
+      startDate: string;
+      endDate: string;
+      reason?: string;
+    }) =>
+      (
+        await api.post<{ timeOff: TimeOff; conflicts: TimeOffConflict[] }>(
+          `/businesses/${businessId}/members/${memberId}/time-off`,
+          input,
+        )
+      ).data,
+
+    onSuccess: () =>
+      queryClient.invalidateQueries({
+        queryKey: ["time-off", businessId, memberId],
+      }),
+  });
+}
+
+export function useDeleteTimeOff(businessId: string, memberId: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (id: string) =>
+      api.delete(
+        `/businesses/${businessId}/members/${memberId}/time-off/${id}`,
+      ),
+    onSuccess: () =>
+      queryClient.invalidateQueries({
+        queryKey: ["time-off", businessId, memberId],
       }),
   });
 }

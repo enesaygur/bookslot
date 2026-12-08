@@ -811,7 +811,7 @@ Authorization: Bearer {{login.response.body.accessToken}}
 
 ### 7 Aralık müsait saatler
 # @name availabilityNext
-GET http://localhost:3000/businesses/{{myBusinesses.response.body.$.businesses[0].id}}/availability?date=2026-12-07&serviceId={{serviceForSlots.response.body.$.service.id}}&memberId={{aliMembers.response.body.$.members[0].id}}
+GET http://localhost:3000/businesses/{{myBusinesses.response.body.$.businesses[0].id}}/availability?date=2026-12-10&serviceId={{serviceForSlots.response.body.$.service.id}}&memberId={{aliMembers.response.body.$.members[0].id}}
 Authorization: Bearer {{login.response.body.accessToken}}
 
 ### Randevu oluştur

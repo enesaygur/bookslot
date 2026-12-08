@@ -9,6 +9,7 @@ import { PanelLayout } from "./components/PanelLayout";
 import BusinessGate from "./pages/panel/BusinessGate";
 import Today from "./pages/panel/Today";
 import Services from "./pages/panel/Services";
+import Schedule from "./pages/panel/Schedule";
 
 export default function App() {
   return (
@@ -28,6 +29,7 @@ export default function App() {
               <Route element={<BusinessGate />}>
                 <Route path="/app" element={<Today />} />
                 <Route path="/app/services" element={<Services />} />
+                <Route path="/app/schedule" element={<Schedule />} />
               </Route>
             </Route>
           </Route>
