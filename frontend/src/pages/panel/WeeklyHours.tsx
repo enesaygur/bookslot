@@ -24,7 +24,7 @@ const DEFAULT_INTERVAL: Interval = { start: "09:00", end: "18:00" };
 function toWeek(hours: WorkingHour[]): Week {
   const week: Week = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [] };
   for (const hour of hours) {
-    week[hour.dayofWeek].push({ start: hour.start, end: hour.end });
+    week[hour.dayOfWeek].push({ start: hour.start, end: hour.end });
   }
   return week;
 }

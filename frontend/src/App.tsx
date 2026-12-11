@@ -10,6 +10,7 @@ import BusinessGate from "./pages/panel/BusinessGate";
 import Today from "./pages/panel/Today";
 import Services from "./pages/panel/Services";
 import Schedule from "./pages/panel/Schedule";
+import Booking from "./pages/booking/Booking";
 
 export default function App() {
   return (
@@ -18,6 +19,7 @@ export default function App() {
         <Routes>
           <Route path="/design" element={<Design />} />
           <Route path="/verify-email" element={<VerifyEmail />} />
+          <Route path="/b/:slug" element={<Booking />} />
 
           <Route element={<GuestOnly />}>
             <Route path="/login" element={<Login />} />

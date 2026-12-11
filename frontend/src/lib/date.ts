@@ -52,3 +52,10 @@ export function formatDateTime(iso: string, timeZone: string): string {
     timeZone,
   }).format(new Date(iso));
 }
+
+export function weekdayShort(date: string): string {
+  return new Intl.DateTimeFormat("tr-TR", {
+    weekday: "short",
+    timeZone: "UTC",
+  }).format(new Date(`${date}T00:00:00Z`));
+}

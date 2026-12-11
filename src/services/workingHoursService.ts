@@ -13,7 +13,7 @@ export async function findWorkingHours(businessId: string, memberId: string) {
   });
 
   return rows.map((row) => ({
-    dayofWeek: row.dayOfWeek,
+    dayOfWeek: row.dayOfWeek,
     start: formatTime(row.startMinute),
     end: formatTime(row.endMinute),
   }));

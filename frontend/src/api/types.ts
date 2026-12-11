@@ -70,3 +70,34 @@ export type TimeOffConflict = {
   customerName: string;
   customerEmail: string;
 };
+
+export type PublicService = {
+  id: string;
+  name: string;
+  description: string | null;
+  durationMinutes: number;
+  priceCents: number;
+  depositCents: number;
+};
+
+export type PublicMember = { id: string; name: string };
+
+export type PublicBusiness = {
+  name: string;
+  slug: string;
+  timezone: string;
+  services: PublicService[];
+  members: PublicMember[];
+};
+
+export type Slot = { start: string; end: string; localStart: string };
+
+export type BookingResult = {
+  id: string;
+  startsAt: string;
+  endsAt: string;
+  status: AppointmentStatus;
+  priceCents: number;
+  manageToken: string;
+  payment: { amountCents: number; pageUrl: string; expiresAt: string };
+};

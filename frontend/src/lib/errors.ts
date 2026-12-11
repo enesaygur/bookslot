@@ -9,6 +9,10 @@ const messages: Record<string, string> = {
   RATE_LIMITED: "Çok fazla deneme yaptın. Biraz bekleyip tekrar dene.",
   SLUG_TAKEN: "Bu adres kullanımda, başka bir tane dene.",
   INVALID_DEPOSIT: "Depozito fiyatı aşamaz.",
+  SLOT_UNAVAILABLE: "Bu saat az önce doldu. Başka bir saat seç.",
+  TOO_MANY_APPONINTMENTS:
+    "Bu e-posta ile en fazla 3 yaklaşan randevu alınabilir.",
+  DATE_TOO_FAR: "Bu tarih için henüz randevu alınamıyor.",
 };
 
 export type ParsedError = { message: string; code: string | null };
