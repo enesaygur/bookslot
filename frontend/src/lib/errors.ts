@@ -13,6 +13,8 @@ const messages: Record<string, string> = {
   TOO_MANY_APPONINTMENTS:
     "Bu e-posta ile en fazla 3 yaklaşan randevu alınabilir.",
   DATE_TOO_FAR: "Bu tarih için henüz randevu alınamıyor.",
+  APPOINTMENT_IN_PAST: "Geçmiş bir randevu değiştirilemez.",
+  APPOINTMENT_CANCELLED: "Bu randevu zaten iptal edilmiş.",
 };
 
 export type ParsedError = { message: string; code: string | null };

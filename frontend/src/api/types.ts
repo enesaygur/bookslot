@@ -101,3 +101,23 @@ export type BookingResult = {
   manageToken: string;
   payment: { amountCents: number; pageUrl: string; expiresAt: string };
 };
+
+export type ManagedAppointment = {
+  id: string;
+  startsAt: string;
+  endsAt: string;
+  status: AppointmentStatus;
+  priceCents: number;
+  customerName: string;
+  serviceName: string;
+  memberName: string;
+  businessName: string;
+  businessSlug: string;
+  serviceId: string;
+  memberId: string;
+  timeZone: string;
+  localDate: string;
+  localStart: string;
+  localEnd: string;
+  canModify: boolean;
+};

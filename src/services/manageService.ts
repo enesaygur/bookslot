@@ -18,10 +18,12 @@ export async function describeManagedAppointments(
       endsAt: true,
       status: true,
       priceCents: true,
+      serviceId: true,
+      memberId: true,
       customerName: true,
       service: { select: { name: true } },
       member: { select: { user: { select: { name: true } } } },
-      business: { select: { name: true, timezone: true } },
+      business: { select: { name: true, timezone: true, slug: true } },
     },
   });
 
@@ -40,6 +42,10 @@ export async function describeManagedAppointments(
     timeZone,
     localDate: toLocalDate(row.startsAt, timeZone),
     localStart: formatLocalTime(row.startsAt, timeZone),
+    localEnd: formatLocalTime(row.endsAt, timeZone),
+    serviceId: row.serviceId,
+    memberId: row.memberId,
+    businessSlug: row.business.slug,
     canModify: row.status !== AppointmentStatus.CANCELLED && row.startsAt > now,
   };
 }

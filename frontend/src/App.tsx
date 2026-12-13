@@ -11,6 +11,8 @@ import Today from "./pages/panel/Today";
 import Services from "./pages/panel/Services";
 import Schedule from "./pages/panel/Schedule";
 import Booking from "./pages/booking/Booking";
+import Manage from "./pages/manage/Manage";
+import PaymentResult from "./pages/payment/PaymentResult";
 
 export default function App() {
   return (
@@ -20,6 +22,8 @@ export default function App() {
           <Route path="/design" element={<Design />} />
           <Route path="/verify-email" element={<VerifyEmail />} />
           <Route path="/b/:slug" element={<Booking />} />
+          <Route path="/manage" element={<Manage />} />
+          <Route path="/payment/result" element={<PaymentResult />} />
 
           <Route element={<GuestOnly />}>
             <Route path="/login" element={<Login />} />

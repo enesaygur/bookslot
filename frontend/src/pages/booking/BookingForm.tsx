@@ -63,6 +63,11 @@ export function BookingForm(props: Props) {
 
       if (result.payment) {
         setRedirecting(true);
+        try {
+          sessionStorage.setItem("bookslot:slug", slug);
+        } catch {
+          // Gizli sekmede depolama kapalı olabilir; "tekrar dene" bağlantısı çıkmaz
+        }
         window.location.assign(result.payment.pageUrl);
         return;
       }
