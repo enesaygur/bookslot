@@ -7,19 +7,27 @@ Küçük işletmeler (berber, klinik, güzellik salonu) için online randevu Saa
 **Canlı demo:** https://bookslot-hazel.vercel.app
 **API:** https://bookslot-api-19v4.onrender.com/health
 
-> Demo hesapları:
+> **Demo hesapları** (hepsinin şifresi `Demo-2026-bookslot`):
+>
+> - İşletme sahibi: `demo.sahip@example.com`
+> - Personel: `demo.personel@example.com`
+> - Müşteri sayfası: https://bookslot-hazel.vercel.app/b/demo-berber
+>
+> Bu hesaplar herkese açıktır ve veriler zaman zaman sıfırlanır. Gerçek bilgi girme.
 > Ödemeler **iyzico sandbox** ile çalışır, gerçek para çekilmez.
 > Sınırlamalar için aşağıdaki [Bilinen sınırlamalar](#bilinen-sınırlamalar) bölümüne bak. Özellikle: ücretsiz barındırma yüzünden ilk istek yaklaşık bir dakika sürebilir.
 
 ## Özellikler
 
 **Müşteri tarafı (giriş gerektirmez)**
+
 - Hizmet, personel, gün ve saat seçimi; telefonda alttan sabit özet çubuğu
 - Aynı saati aynı anda iki kişi seçerse ikincisi sakin bir mesajla yeni saat seçer
 - Depozitolu hizmetlerde iyzico ödeme sayfasına yönlendirme (15 dakikalık saat tutma)
 - E-postadaki gizli bağlantıyla randevuyu iptal etme ve yeni saate taşıma
 
 **İşletme paneli**
+
 - Günün zaman çizgisi, personele göre filtre, randevu detayı ve iptal
 - Hizmet yönetimi (süre, fiyat, depozito, pasife alma)
 - Haftalık çalışma saatleri (öğle arası dahil birden çok aralık) ve izin günleri
@@ -27,6 +35,7 @@ Küçük işletmeler (berber, klinik, güzellik salonu) için online randevu Saa
 - Sahip (OWNER) ve personel (STAFF) rolleri, personel daveti
 
 **Altyapı**
+
 - E-posta doğrulama, onay/hatırlatma/iptal e-postaları (Resend), kuyrukta yeniden deneme
 - 24 saat önce hatırlatma, süresi dolan ödeme tutmalarını serbest bırakma, süresi geçmiş kayıtların temizliği
 
@@ -51,15 +60,15 @@ Tarayıcı API'ye doğrudan değil, aynı sitenin `/api` yolundan gider. Böylec
 
 ## Teknoloji
 
-| Katman | Seçimler |
-|---|---|
-| Backend | Node 24, Express 5, TypeScript, Prisma 5, PostgreSQL, Zod |
-| Auth | bcryptjs, JWT (access), httpOnly cookie ile refresh token |
-| Zaman | Luxon (saat dilimi hesapları) |
-| Arka plan | BullMQ + Redis (ioredis) |
-| Dış servisler | Resend (e-posta), iyzico (ödeme) |
-| Frontend | Vite, React, TypeScript, Tailwind v4, React Router, TanStack Query, Axios |
-| Test / CI | Jest, Supertest, GitHub Actions (Postgres servisiyle) |
+| Katman        | Seçimler                                                                  |
+| ------------- | ------------------------------------------------------------------------- |
+| Backend       | Node 24, Express 5, TypeScript, Prisma 5, PostgreSQL, Zod                 |
+| Auth          | bcryptjs, JWT (access), httpOnly cookie ile refresh token                 |
+| Zaman         | Luxon (saat dilimi hesapları)                                             |
+| Arka plan     | BullMQ + Redis (ioredis)                                                  |
+| Dış servisler | Resend (e-posta), iyzico (ödeme)                                          |
+| Frontend      | Vite, React, TypeScript, Tailwind v4, React Router, TanStack Query, Axios |
+| Test / CI     | Jest, Supertest, GitHub Actions (Postgres servisiyle)                     |
 
 ## Tasarım kararları
 
@@ -110,19 +119,19 @@ npm test
 
 ### Ortam değişkenleri (API)
 
-| Değişken | Açıklama |
-|---|---|
-| `DATABASE_URL` | PostgreSQL bağlantı adresi |
-| `JWT_ACCESS_SECRET` | En az 32 karakter |
-| `FRONTEND_URL` | E-posta bağlantıları ve ödeme dönüşü için (varsayılan `http://localhost:5173`) |
-| `API_PUBLIC_URL` | iyzico callback adresi için (varsayılan `http://localhost:3000`) |
-| `CORS_ORIGINS` | Ek izinli kaynaklar (virgülle) |
-| `REDIS_URL` | Kuyruk için, yoksa kuyruk devre dışı |
-| `QUEUE_PREFIX` | Kuyruk anahtar öneki (ortamları ayırmak için) |
-| `RESEND_API_KEY`, `EMAIL_FROM` | E-posta; anahtar yoksa konsola yazılır |
-| `IYZICO_API_KEY`, `IYZICO_SECRET_KEY`, `IYZICO_BASE_URL` | Ödeme (varsayılan sandbox) |
-| `TRUST_PROXY_HOPS` | İstemci ile API arasındaki güvenilir proxy sayısı |
-| `REFRESH_COOKIE_PATH` | Yenileme çerezinin yolu (proxy arkasında `/api/auth`) |
+| Değişken                                                 | Açıklama                                                                       |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `DATABASE_URL`                                           | PostgreSQL bağlantı adresi                                                     |
+| `JWT_ACCESS_SECRET`                                      | En az 32 karakter                                                              |
+| `FRONTEND_URL`                                           | E-posta bağlantıları ve ödeme dönüşü için (varsayılan `http://localhost:5173`) |
+| `API_PUBLIC_URL`                                         | iyzico callback adresi için (varsayılan `http://localhost:3000`)               |
+| `CORS_ORIGINS`                                           | Ek izinli kaynaklar (virgülle)                                                 |
+| `REDIS_URL`                                              | Kuyruk için, yoksa kuyruk devre dışı                                           |
+| `QUEUE_PREFIX`                                           | Kuyruk anahtar öneki (ortamları ayırmak için)                                  |
+| `RESEND_API_KEY`, `EMAIL_FROM`                           | E-posta; anahtar yoksa konsola yazılır                                         |
+| `IYZICO_API_KEY`, `IYZICO_SECRET_KEY`, `IYZICO_BASE_URL` | Ödeme (varsayılan sandbox)                                                     |
+| `TRUST_PROXY_HOPS`                                       | İstemci ile API arasındaki güvenilir proxy sayısı                              |
+| `REFRESH_COOKIE_PATH`                                    | Yenileme çerezinin yolu (proxy arkasında `/api/auth`)                          |
 
 Canlıda API için başlatma komutu: `node dist/worker.js & node dist/index.js` (yerelde `npm run dev` ve `npm run worker` ayrı çalışır).
 

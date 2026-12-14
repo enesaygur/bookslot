@@ -12,7 +12,8 @@
     "worker": "tsx watch src/worker.ts",
     "start:worker": "node dist/worker.js",
     "cleanup": "tsx src/scripts/cleanup.ts",
-    "iyzico:ping": "tsx src/scripts/iyzicoPing.ts"
+    "iyzico:ping": "tsx src/scripts/iyzicoPing.ts",
+    "seed:demo": "tsx src/scripts/seedDemo.ts"
   },
   "keywords": [],
   "author": "",
