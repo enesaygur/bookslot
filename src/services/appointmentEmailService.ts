@@ -42,7 +42,7 @@ function summaryText(c: Context) {
   return `${c.serviceName}\n${c.when}\n${c.memberName} · ${c.businessName}`;
 }
 
-async function summaryHtml(c: Context) {
+function summaryHtml(c: Context) {
   return `<p><strong>${escapeHtml(c.serviceName)}</strong><br>${escapeHtml(c.when)}<br>${escapeHtml(c.memberName)} · ${escapeHtml(c.businessName)}</p>`;
 }
 
