@@ -91,6 +91,7 @@ export default function Booking() {
         serviceName={service.name}
         whenLabel={`${dayLabel(date)} · ${selectedSlot.localStart}`}
         result={confirmed}
+        slug={slug}
       />
     );
   }

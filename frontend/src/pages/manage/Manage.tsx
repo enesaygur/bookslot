@@ -66,9 +66,12 @@ export default function Manage() {
 
   return (
     <main className="mx-auto max-w-xl px-5 py-10">
-      <p className="text-sm font-medium text-muted">
-        {appointment.businessName}
-      </p>
+      <Link
+        to={`/b/${appointment.businessSlug}`}
+        className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-cobalt"
+      >
+        <span aria-hidden="true">←</span> {appointment.businessName}
+      </Link>
       <h1 className="mt-1 text-3xl font-bold">Randevun</h1>
 
       {notice && (
@@ -154,7 +157,16 @@ export default function Manage() {
           )}
         </div>
       )}
-
+      {!cancelled && (
+        <p className="mt-10 text-center">
+          <Link
+            to={`/b/${appointment.businessSlug}`}
+            className="inline-flex min-h-11 items-center text-sm font-semibold text-cobalt"
+          >
+            Başka bir randevu al
+          </Link>
+        </p>
+      )}
       <RescheduleSheet
         token={token}
         appointment={appointment}

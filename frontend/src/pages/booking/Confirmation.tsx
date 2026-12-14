@@ -7,6 +7,7 @@ type Props = {
   serviceName: string;
   whenLabel: string;
   result: BookingResult;
+  slug: string;
 };
 
 export function Confirmation({
@@ -14,6 +15,7 @@ export function Confirmation({
   serviceName,
   whenLabel,
   result,
+  slug,
 }: Props) {
   return (
     <main className="mx-auto max-w-xl px-5 py-16 text-center">
@@ -37,6 +39,12 @@ export function Confirmation({
         className="mt-6 inline-block"
       >
         <Button variant="secondary">Randevumu yönet</Button>
+      </Link>
+      <Link
+        to={`/b/${slug}`}
+        className="mt-4 flex min-h-11 items-center justify-center text-sm font-semibold text-cobalt"
+      >
+        Başka bir randevu al
       </Link>
     </main>
   );
