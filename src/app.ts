@@ -17,7 +17,7 @@ import cors from "cors";
 const app = express();
 
 if (env.NODE_ENV === "production") {
-  app.set("trust proxy", 1);
+  app.set("trust proxy", env.TRUST_PROXY_HOPS);
 }
 
 const allowedOrigins = [

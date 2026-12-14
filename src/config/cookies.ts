@@ -10,7 +10,7 @@ const baseOptions: CookieOptions = {
   httpOnly: true,
   secure: isProd,
   sameSite: isProd ? "none" : "lax",
-  path: "/auth",
+  path: env.REFRESH_COOKIE_PATH,
 };
 
 export const refreshCookieOptions: CookieOptions = {

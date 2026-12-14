@@ -7,6 +7,7 @@ import { sendDueReminders } from "./services/reminderService";
 import { prisma } from "./lib/prisma";
 import { cleanupExpired } from "./services/cleanupService";
 import { releaseExpiredHolds } from "./services/paymentExpiryService";
+import { env } from "node:process";
 
 if (!redis) {
   console.error("[worker] REDIS_URL is not set, nothing to process");
@@ -30,7 +31,7 @@ const emailWorker = new Worker<Email>(
       throw err;
     }
   },
-  { connection, concurrency: 5 },
+  { connection, concurrency: 5, prefix: env.QUEUE_PREFIX },
 );
 
 emailWorker.on("completed", (job) => {
@@ -47,7 +48,10 @@ emailWorker.on("error", (err) => {
   console.error("[worker] error", err);
 });
 
-const maintenanceQueue = new Queue(MAINTENANCE_QUEUE, { connection });
+const maintenanceQueue = new Queue(MAINTENANCE_QUEUE, {
+  connection,
+  prefix: env.QUEUE_PREFIX,
+});
 
 const maintenanceJobOptions = {
   removeOnComplete: { count: 20 },
@@ -100,7 +104,7 @@ const maintenanceWorker = new Worker(
       }
     }
   },
-  { connection },
+  { connection, prefix: env.QUEUE_PREFIX },
 );
 
 maintenanceWorker.on("failed", (job, err) => {

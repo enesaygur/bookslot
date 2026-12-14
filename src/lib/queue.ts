@@ -3,6 +3,7 @@ import { EMAIL_QUEUE } from "./queueNames";
 import { redis } from "./redis";
 import { sendEmail, type Email } from "./mailer";
 import { withTimeout } from "./timeout";
+import { env } from "node:process";
 
 const emailJobOptions: JobsOptions = {
   attempts: 5,
@@ -15,7 +16,10 @@ const emailJobOptions: JobsOptions = {
 };
 
 export const emailQueue = redis
-  ? new Queue<Email>(EMAIL_QUEUE, { connection: redis })
+  ? new Queue<Email>(EMAIL_QUEUE, {
+      connection: redis,
+      prefix: env.QUEUE_PREFIX,
+    })
   : null;
 
 export async function enqueueEmail(email: Email): Promise<void> {

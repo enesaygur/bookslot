@@ -18,6 +18,9 @@ const envSchema = z.object({
   IYZICO_BASE_URL: z.string().url().default("https://sandbox-api.iyzipay.com"),
   API_PUBLIC_URL: z.string().url().default("http://localhost:3000"),
   CORS_ORIGIN: z.string().optional(),
+  TRUST_PROXY_HOPS: z.coerce.number().int().min(1).max(3).default(1),
+  REFRESH_COOKIE_PATH: z.string().default("/auth"),
+  QUEUE_PREFIX: z.string().default("bookslot"),
 });
 
 const result = envSchema.safeParse(process.env);
