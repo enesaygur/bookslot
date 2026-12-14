@@ -10,9 +10,9 @@ export function PanelLayout() {
       <header className="sticky top-0 z-10 border-b border-line bg-paper/90 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-3xl items-center justify-between px-5">
           <p className="font-display text-lg font-bold">
-            Book <span className="text-cobalt">Slot</span>
+            Book<span className="text-cobalt">Slot</span>
           </p>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             <span className="hidden text-sm text-muted sm:inline">
               {user?.name}
             </span>
@@ -20,7 +20,9 @@ export function PanelLayout() {
               variant="ghost"
               className="min-h-10 px-3 text-sm"
               onClick={() => void logout()}
-            ></Button>
+            >
+              Çıkış
+            </Button>
           </div>
         </div>
       </header>
