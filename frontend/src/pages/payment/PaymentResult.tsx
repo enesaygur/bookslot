@@ -47,7 +47,7 @@ export default function PaymentResult() {
   const outcome: Outcome =
     raw === "success" || raw === "failed" || raw === "late" ? raw : "error";
   const view = content[outcome];
-  const slug = outcome === "success" ? null : readSlug();
+  const slug = readSlug();
 
   return (
     <main className="mx-auto max-w-xl px-5 py-16 text-center">
