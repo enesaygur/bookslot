@@ -163,9 +163,3 @@ Bilerek verilmiş ödünler ve henüz yapılmamış işler:
 - **Panel tek işletme gösterir.** Bir kullanıcının birden çok işletmesi olsa da panel ilkini açar.
 - **Hukuki metinler yok.** KVKK aydınlatma metni, veri saklama süresi politikası ve hesap silme akışı yok.
 - **Kapsam dışı (bilerek):** 2FA, SMS, takvim senkronu (Google Calendar), çoklu şube, tekrarlayan randevu, otomatik iade, hizmete özel personel atama.
-
-## Yolda öğrenilenler
-
-- **Alan adı yazım hatası:** API'de bir alan `dayofWeek` döndürüyordu, arayüz `dayOfWeek` bekliyordu. TypeScript ağdan gelen JSON'u denetleyemez; hata yalnızca çalışırken patladı. Çözüm: cevap şeklini test etmek.
-- **`[object Promise]`:** `async` olmaması gereken bir fonksiyon e-posta HTML'ine gömüldü; şablon dizgeleri her tipi kabul ettiği için derleyici susmuştu ve testler yalnızca düz metni kontrol ediyordu.
-- **Proxy sayısı:** Araya Vercel girince `trust proxy` değeri değişmezse herkes tek IP görünür ve hız sınırı toplu işler. Değer ortam değişkenine çevrildi.
